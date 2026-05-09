@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Jagadeesh 💙</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,Helvetica,sans-serif;
+cursor:none;
+}
+
+body{
+background:#020617;
+color:white;
+height:100vh;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+}
+
+.container{
+width:90%;
+max-width:700px;
+position:relative;
+z-index:5;
+}
+
+.hidden{
+display:none;
+}
+
+/* PARTICLES */
+
+.particles{
+position:fixed;
+width:100%;
+height:100%;
+top:0;
+left:0;
+overflow:hidden;
+z-index:0;
+}
+
+.particle{
+position:absolute;
+border-radius:50%;
+background:rgba(56,189,248,.3);
+animation:float linear infinite;
+}
+
+@keyframes float{
+
+0%{
+transform:translateY(100vh);
+opacity:0;
+}
+
+50%{
+opacity:1;
+}
+
+100%{
+transform:translateY(-10vh);
+opacity:0;
+}
+
+}
+
+/* CURSOR */
+
+.cursor{
+width:20px;
+height:20px;
+border:2px solid #38bdf8;
+border-radius:50%;
+position:fixed;
+transform:translate(-50%,-50%);
+pointer-events:none;
+z-index:9999;
+box-shadow:0 0 15px #38bdf8;
+transition:.05s;
+}
+
+.cursor.click{
+transform:translate(-50%,-50%) scale(.5);
+background:#38bdf8;
+}
+
+/* GLASS */
+
+.glass{
+background:rgba(255,255,255,.05);
+backdrop-filter:blur(14px);
+padding:35px;
+border-radius:25px;
+border:1px solid rgba(255,255,255,.08);
+box-shadow:0 0 30px rgba(0,0,0,.5);
+}
+
+/* TEXT */
+
+h1{
+font-size:2.8rem;
+margin-bottom:20px;
+animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+
+from{
+text-shadow:0 0 10px #38bdf8;
+}
+
+to{
+text-shadow:0 0 30px #38bdf8;
+}
+
+}
+
+h2{
+margin-top:10px;
+line-height:1.5;
+}
+
+/* GIF */
+
+.gif{
+width:260px;
+height:260px;
+object-fit:cover;
+border-radius:20px;
+margin:20px 0;
+box-shadow:0 0 25px rgba(255,255,255,.15);
+}
+
+/* BUTTONS */
+
+.btn{
+padding:13px 28px;
+border:none;
+border-radius:40px;
+font-size:1rem;
+font-weight:bold;
+margin:10px;
+position:relative;
+transition:.3s;
+}
+
+.yes{
+background:#38bdf8;
+color:black;
+}
+
+.no{
+background:#ef4444;
+color:white;
+}
+
+.btn:hover{
+transform:scale(1.1);
+}
+
+/* MESSAGE */
+
+.message{
+margin-top:20px;
+min-height:40px;
+color:#7dd3fc;
+font-size:1.1rem;
+}
+
+/* FINAL MESSAGE */
+
+.final-message{
+line-height:2rem;
+margin-top:20px;
+font-size:1.1rem;
+}
+
+/* TIMER */
+
+.timer{
+margin-top:20px;
+color:#facc15;
+font-weight:bold;
+}
+
+/* TYPING */
+
+.typing{
+white-space:pre-line;
+text-align:left;
+line-height:2rem;
+border-right:2px solid #38bdf8;
+animation:blink .7s infinite;
+}
+
+@keyframes blink{
+50%{
+border-color:transparent;
+}
+}
+
+/* CONFETTI */
+
+.confetti{
+position:absolute;
+width:10px;
+height:10px;
+top:-20px;
+animation:fall linear forwards;
+}
+
+@keyframes fall{
+
+to{
+transform:translateY(110vh) rotate(720deg);
+}
+
+}
+@media screen and (max-width:768px){
+
+body::before{
+
+content:"Please open this on your laptop sir 😌";
+
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+
+background:#020617;
+color:white;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+text-align:center;
+
+padding:30px;
+
+font-size:1.4rem;
+font-weight:bold;
+
+z-index:999999;
+
+}
+
+.container{
+display:none;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="cursor"></div>
+
+<div class="particles" id="particles"></div>
+
+<!-- AUDIO -->
+
+<audio id="bgMusic" autoplay loop>
+<source src="bgm.mp3" type="audio/mp3">
+</audio>
+
+<div class="container">
+
+<!-- INTRO -->
+
+<div id="intro" class="glass">
+
+<h1>Hey Jagadeesh 👀</h1>
+
+<p style="margin-bottom:25px;">
+Let's play a small game...
+</p>
+
+<button class="btn yes" onclick="startGame()">
+START
+</button>
+
+</div>
+
+<!-- GAME -->
+
+<div id="game" class="glass hidden">
+
+<img id="gif" class="gif">
+
+<h2 id="question"></h2>
+
+<div style="margin-top:25px;height:90px;position:relative;">
+
+<button id="yesBtn"
+class="btn yes"
+style="position:absolute;left:25%;">
+YES
+</button>
+
+<button id="noBtn"
+class="btn no"
+style="position:absolute;left:60%;">
+NO
+</button>
+
+</div>
+
+<div class="message" id="message"></div>
+
+</div>
+
+<!-- FRIENDSHIP -->
+
+<div id="friendship" class="glass hidden">
+
+<h1 style="font-size:2rem;">💙</h1>
+
+<div id="typingText" class="typing"></div>
+
+<button id="continueBtn"
+class="btn yes hidden"
+onclick="showFinalQuestion()"
+style="margin-top:25px;">
+Continue
+</button>
+
+</div>
+
+<!-- FINAL QUESTION -->
+
+<div id="finalQuestion" class="glass hidden">
+
+<h2>
+Do you really want this friendship
+to continue for many more years? 💙
+</h2>
+
+<div style="margin-top:30px;height:100px;position:relative;">
+
+<button id="finalYes"
+class="btn yes"
+style="position:absolute;left:25%;">
+YES
+</button>
+
+<button id="finalNo"
+class="btn no"
+style="position:absolute;left:60%;">
+NO
+</button>
+
+</div>
+
+<div class="message" id="funnyMsg"></div>
+
+</div>
+
+<!-- FINAL -->
+
+<div id="finalScreen" class="glass hidden">
+
+<h1 style="color:#facc15;">
+🎂 HAPPY BIRTHDAY JAGADEESH 🎂
+</h1>
+
+<img class="gif"
+src="https://img.freepik.com/free-photo/cartoon-people-celebrating-birthday-party_23-2151556522.jpg?semt=ais_hybrid&w=740&q=80">
+
+<div class="final-message">
+
+Happy Birthday Jagadeesh 🎂
+<br><br>
+
+I genuinely hope
+we keep celebrating your day
+for many more birthdays ahead.
+<br><br>
+
+No matter where life takes us,
+I hope this friendship always stays special.
+<br><br>
+
+You honestly became one of the best parts of life.
+<br><br>
+
+I wish you success,
+peace,
+good health,
+and an amazing future ahead.
+<br><br>
+
+May your career grow beautifully,
+and may life always give you reasons to smile.
+<br><br>
+
+No matter how many years pass...
+this friendship better stay forever 😌💙
+<br><br>
+
+Stay happy always Da 💙
+
+</div>
+
+<div class="timer" id="timer"></div>
+
+</div>
+
+</div>
+
+<script>
+
+/* PARTICLES */
+
+const particles =
+document.getElementById("particles");
+
+for(let i=0;i<40;i++){
+
+let p=document.createElement("div");
+
+p.classList.add("particle");
+
+let size=Math.random()*6+2;
+
+p.style.width=size+"px";
+p.style.height=size+"px";
+
+p.style.left=Math.random()*100+"vw";
+
+p.style.animationDuration=
+Math.random()*10+5+"s";
+
+particles.appendChild(p);
+
+}
+
+/* CURSOR */
+
+const cursor=document.querySelector(".cursor");
+
+document.addEventListener("mousemove",(e)=>{
+
+cursor.style.left=e.clientX+"px";
+cursor.style.top=e.clientY+"px";
+
+});
+
+document.addEventListener("mousedown",()=>{
+
+cursor.classList.add("click");
+
+});
+
+document.addEventListener("mouseup",()=>{
+
+cursor.classList.remove("click");
+
+});
+
+/* MUSIC */
+
+const bgMusic =
+document.getElementById("bgMusic");
+
+bgMusic.volume=.4;
+
+/* EASTER EGG */
+
+document.addEventListener("keydown",(e)=>{
+
+if(e.key.toLowerCase()==="j"){
+
+alert("J stands for Jagadeesh 💙");
+
+createConfetti(20);
+
+}
+
+});
+
+/* QUESTIONS */
+const questions = [
+
+{
+q:"Have we ever met in real life?",
+gif:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcReLIayppjU34cfhSt0-aLAqmR_K7kS5w2OZWOhDp_0zA&s",
+yes:"Wait... WHEN?? 😂",
+no:"Still feels like we know each other forever 💙",
+escapeBtn:"none"
+},
+
+{
+q:"Have we ever talked in person?",
+gif:" https://assets-v2.lottiefiles.com/a/4e784ad0-f128-11ee-bbb7-b76f60dbd4ce/shoJtcsKZ0.gif",
+yes:"Illegal activity detected 🚨😂",
+no:"No real talks. Just vibes ✨",
+escapeBtn:"none"
+},
+
+{
+q:"Have you ever given late replies?",
+gif:" https://media.tenor.com/IxrQ2FOK_eQAAAAM/mochi-cat-angry-cat.gif",
+yes:"FINALLY ACCEPTED 😂",
+no:"Biggest lie of the year detected 🚨",
+escapeBtn:"yes"
+},
+
+{
+q:"Have you ever ignored my messages?",
+gif:" https://i.pinimg.com/originals/52/d0/60/52d06065a31aa6e7b03d512628b3f008.gif",
+yes:"Pain. Betrayal. Heartbreak 💔😂",
+no:"Good save 😌",
+escapeBtn:"no"
+},
+
+{
+q:"Did our friendship survive all these years?",
+gif:"https://i.pinimg.com/736x/4e/6d/fa/4e6dfaffd365bdb0120f3c471d4cc0ea.jpg ",
+yes:"Against all odds 💙",
+no:"Are you sure about that? 🤨",
+escapeBtn:"none"
+}
+
+];
+let current=0;
+let moveCount=0;
+
+/* ELEMENTS */
+
+const intro=document.getElementById("intro");
+const game=document.getElementById("game");
+const friendship=document.getElementById("friendship");
+const finalQuestion=document.getElementById("finalQuestion");
+const finalScreen=document.getElementById("finalScreen");
+
+const question=document.getElementById("question");
+const gif=document.getElementById("gif");
+
+const yesBtn=document.getElementById("yesBtn");
+const noBtn=document.getElementById("noBtn");
+
+const message=document.getElementById("message");
+
+/* START */
+
+function startGame(){
+
+bgMusic.play();
+
+intro.classList.add("hidden");
+
+setTimeout(()=>{
+
+game.classList.remove("hidden");
+
+loadQuestion();
+
+},500);
+
+}
+
+/* LOAD */
+
+function loadQuestion(){
+
+let q=questions[current];
+
+question.innerText=q.q;
+
+gif.src=q.gif;
+
+message.innerText="";
+
+yesBtn.style.left="25%";
+yesBtn.style.top="0px";
+
+noBtn.style.left="60%";
+noBtn.style.top="0px";
+
+moveCount=0;
+
+}
+
+/* ANSWERS */
+
+yesBtn.addEventListener("click",()=>{
+
+message.innerText=
+questions[current].yes;
+
+createConfetti(20);
+
+setTimeout(nextQuestion,800);
+
+});
+
+noBtn.addEventListener("click",()=>{
+
+message.innerText=
+questions[current].no;
+
+createConfetti(20);
+
+setTimeout(nextQuestion,800);
+
+});
+
+/* MOVING BUTTONS */
+
+yesBtn.addEventListener("mouseover",()=>{
+
+if(
+questions[current].move==="yes"
+&& moveCount<3
+){
+
+moveButton(yesBtn);
+
+moveCount++;
+
+}
+
+});
+
+noBtn.addEventListener("mouseover",()=>{
+
+if(
+questions[current].move==="no"
+&& moveCount<5
+){
+
+moveButton(noBtn);
+
+moveCount++;
+
+}
+
+});
+
+function moveButton(btn){
+
+let x=Math.random()*50+20;
+let y=Math.random()*60-20;
+
+btn.style.left=x+"%";
+btn.style.top=y+"px";
+
+}
+
+/* NEXT */
+
+function nextQuestion(){
+
+current++;
+
+if(current<questions.length){
+
+loadQuestion();
+
+}else{
+
+showFriendship();
+
+}
+
+}
+
+/* FRIENDSHIP */
+
+function showFriendship(){
+
+game.classList.add("hidden");
+
+setTimeout(()=>{
+
+friendship.classList.remove("hidden");
+
+},500);
+
+const text=
+`It's honestly crazy...
+
+We never met.
+Never called.
+Never even saw each other.
+
+Still somehow...
+this friendship became one of the most genuine parts of life.
+
+From random chats...
+to stupid conversations...
+to surviving late replies somehow 😑😂
+
+5 years later...
+the bond still feels special.`;
+
+let i=0;
+
+const typingText=
+document.getElementById("typingText");
+
+typingText.innerHTML="";
+
+function typing(){
+
+if(i<text.length){
+
+typingText.innerHTML+=
+text.charAt(i);
+
+i++;
+
+setTimeout(typing,35);
+
+}else{
+
+document.getElementById("continueBtn")
+.classList.remove("hidden");
+
+}
+
+}
+
+typing();
+
+}
+
+/* FINAL QUESTION */
+
+function showFinalQuestion(){
+
+friendship.classList.add("hidden");
+
+setTimeout(()=>{
+
+finalQuestion.classList.remove("hidden");
+
+},500);
+
+}
+
+const finalNo=
+document.getElementById("finalNo");
+
+const finalYes=
+document.getElementById("finalYes");
+
+const funnyMsg=
+document.getElementById("funnyMsg");
+
+let escape=0;
+
+finalNo.addEventListener("mouseover",()=>{
+
+if(escape<10){
+
+moveButton(finalNo);
+
+escape++;
+
+const msgs=[
+
+"Idiot 😭",
+"You can't escape this friendship 😂",
+"Try again 😌",
+"Wrong button detected 🚨",
+"Nice try 😏",
+"Keep trying 😁",
+"do you dare to click no again? 😈"
+];
+
+funnyMsg.innerText=
+msgs[Math.floor(Math.random()*msgs.length)];
+
+}
+
+});
+
+finalYes.addEventListener("click",()=>{
+
+finalQuestion.classList.add("hidden");
+
+setTimeout(()=>{
+
+finalScreen.classList.remove("hidden");
+
+},500);
+
+createConfetti(200);
+
+friendshipTimer();
+
+});
+
+/* CONFETTI */
+
+function createConfetti(amount){
+
+for(let i=0;i<amount;i++){
+
+let c=document.createElement("div");
+
+c.classList.add("confetti");
+
+document.body.appendChild(c);
+
+c.style.left=
+Math.random()*100+"vw";
+
+c.style.background=
+`hsl(${Math.random()*360},100%,50%)`;
+
+c.style.width=
+Math.random()*8+5+"px";
+
+c.style.height=
+Math.random()*8+5+"px";
+
+c.style.animationDuration=
+Math.random()*3+2+"s";
+
+setTimeout(()=>{
+
+c.remove();
+
+},5000);
+
+}
+
+}
+
+/* TIMER */
+
+function friendshipTimer(){
+
+const start=
+new Date("2019-01-01");
+
+const today=
+new Date();
+
+const diff=
+today-start;
+
+const days=
+Math.floor(diff/(1000*60*60*24));
+
+document.getElementById("timer")
+.innerHTML=
+`💙 Friendship Running Strong For ${days} Days`;
+
+}
+
+</script>
+
+</body>
+</html>
